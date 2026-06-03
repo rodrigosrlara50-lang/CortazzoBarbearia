@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import About from '@/components/About';
+import Team from '@/components/Team';
 import ServicesList from '@/components/ServicesList';
 import BookingPanel from '@/components/BookingPanel';
 import Footer from '@/components/Footer';
@@ -32,6 +33,7 @@ export default function Home() {
       </section>
 
       <About />
+      <Team />
       <ServicesList />
       <BookingPanel />
       <Footer />
