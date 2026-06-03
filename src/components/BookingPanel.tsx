@@ -4,17 +4,25 @@ import { useState } from 'react';
 import { services } from '@/data/services';
 import { useSchedule } from '@/lib/useSchedule';
 
+const professionals = [
+  { id: '1', name: 'Julio' },
+  { id: '2', name: 'Matheus' },
+  { id: '3', name: 'Thiago' },
+  { id: '4', name: 'Luan' },
+  { id: 'any', name: 'Qualquer Profissional' }
+];
+
 export default function BookingPanel() {
   const { isAvailable, getAvailableTimeSlots, saveBooking } = useSchedule();
   
   const [step, setStep] = useState(1);
   const [selectedService, setSelectedService] = useState('');
+  const [selectedProfessional, setSelectedProfessional] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
 
-  // Gerar os próximos 7 dias a partir de hoje
   const getNextDays = () => {
     const days = [];
     for (let i = 0; i < 7; i++) {
@@ -28,7 +36,8 @@ export default function BookingPanel() {
 
   const handleNextStep = () => {
     if (step === 1 && !selectedService) return;
-    if (step === 2 && (!selectedDate || !selectedTime)) return;
+    if (step === 2 && !selectedProfessional) return;
+    if (step === 3 && (!selectedDate || !selectedTime)) return;
     setStep(s => s + 1);
   };
 
@@ -37,18 +46,20 @@ export default function BookingPanel() {
     
     saveBooking({
       serviceId: selectedService,
+      professionalId: selectedProfessional,
       date: selectedDate,
       time: selectedTime,
       name: clientName,
       phone: clientPhone
     });
     
-    setStep(4);
+    setStep(5);
   };
 
   const handleReset = () => {
     setStep(1);
     setSelectedService('');
+    setSelectedProfessional('');
     setSelectedDate('');
     setSelectedTime('');
     setClientName('');
@@ -100,10 +111,47 @@ export default function BookingPanel() {
             </div>
           )}
 
-          {/* STEP 2: DATA E HORA */}
+          {/* STEP 2: PROFISSIONAL */}
           {step === 2 && (
             <div className="animate-in fade-in slide-in-from-right-8 duration-500">
-              <h3 className="text-xl text-white font-serif mb-6">2. Escolha Data e Hora</h3>
+              <h3 className="text-xl text-white font-serif mb-6">2. Escolha o Profissional</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {professionals.map(prof => (
+                  <button
+                    key={prof.id}
+                    onClick={() => setSelectedProfessional(prof.id)}
+                    className={`w-full text-center p-6 border transition-colors ${
+                      selectedProfessional === prof.id 
+                        ? 'border-secondary bg-secondary/10 text-white' 
+                        : 'border-white/10 bg-surface text-text-secondary hover:border-white/30 hover:text-white'
+                    }`}
+                  >
+                    <span className="font-serif text-lg">{prof.name}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="mt-8 flex justify-between">
+                <button 
+                  onClick={() => setStep(1)}
+                  className="text-text-secondary text-sm uppercase tracking-widest hover:text-white transition-colors"
+                >
+                  Voltar
+                </button>
+                <button 
+                  onClick={handleNextStep}
+                  disabled={!selectedProfessional}
+                  className="bg-secondary text-white px-8 py-3 text-sm uppercase tracking-widest font-medium hover:bg-secondary/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Continuar
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3: DATA E HORA */}
+          {step === 3 && (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+              <h3 className="text-xl text-white font-serif mb-6">3. Escolha Data e Hora</h3>
               
               <div className="mb-6">
                 <p className="text-text-secondary text-sm uppercase tracking-widest mb-3">Selecione a Data</p>
@@ -135,7 +183,14 @@ export default function BookingPanel() {
                   <p className="text-text-secondary text-sm uppercase tracking-widest mb-3">Horários Disponíveis</p>
                   <div className="grid grid-cols-4 sm:grid-cols-6 gap-3 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
                     {getAvailableTimeSlots(selectedDate).map(time => {
-                      const available = isAvailable(selectedDate, time);
+                      // Se for "qualquer um", verifica se tem ALGUM profissional livre
+                      let available = false;
+                      if (selectedProfessional === 'any') {
+                        available = professionals.some(p => p.id !== 'any' && isAvailable(selectedDate, time, p.id));
+                      } else {
+                        available = isAvailable(selectedDate, time, selectedProfessional);
+                      }
+                      
                       return (
                         <button
                           key={time}
@@ -159,7 +214,7 @@ export default function BookingPanel() {
 
               <div className="mt-8 flex justify-between">
                 <button 
-                  onClick={() => setStep(1)}
+                  onClick={() => setStep(2)}
                   className="text-text-secondary text-sm uppercase tracking-widest hover:text-white transition-colors"
                 >
                   Voltar
@@ -175,10 +230,10 @@ export default function BookingPanel() {
             </div>
           )}
 
-          {/* STEP 3: DADOS PESSOAIS */}
-          {step === 3 && (
+          {/* STEP 4: DADOS PESSOAIS */}
+          {step === 4 && (
             <div className="animate-in fade-in slide-in-from-right-8 duration-500">
-              <h3 className="text-xl text-white font-serif mb-6">3. Seus Dados</h3>
+              <h3 className="text-xl text-white font-serif mb-6">4. Seus Dados</h3>
               
               <div className="space-y-6">
                 <div>
@@ -205,7 +260,7 @@ export default function BookingPanel() {
 
               <div className="mt-8 flex justify-between">
                 <button 
-                  onClick={() => setStep(2)}
+                  onClick={() => setStep(3)}
                   className="text-text-secondary text-sm uppercase tracking-widest hover:text-white transition-colors"
                 >
                   Voltar
@@ -221,8 +276,8 @@ export default function BookingPanel() {
             </div>
           )}
 
-          {/* STEP 4: SUCESSO */}
-          {step === 4 && (
+          {/* STEP 5: SUCESSO */}
+          {step === 5 && (
             <div className="animate-in fade-in zoom-in duration-500 flex flex-col items-center justify-center h-full min-h-[300px] text-center">
               <div className="w-16 h-16 rounded-full border-2 border-secondary text-secondary flex items-center justify-center mb-6">
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
