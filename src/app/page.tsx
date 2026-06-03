@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import About from '@/components/About';
 import ServicesList from '@/components/ServicesList';
 import BookingPanel from '@/components/BookingPanel';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
@@ -33,10 +34,7 @@ export default function Home() {
       <About />
       <ServicesList />
       <BookingPanel />
-      
-      <footer className="py-8 text-center text-text-secondary text-sm border-t border-white/5 bg-primary">
-        © {new Date().getFullYear()} Cortazzo Barbearia. Todos os direitos reservados.
-      </footer>
+      <Footer />
     </main>
   );
 }
