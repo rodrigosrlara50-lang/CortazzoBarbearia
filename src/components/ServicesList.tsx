@@ -12,21 +12,25 @@ export default function ServicesList() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map((service) => (
             <div 
               key={service.id} 
-              className="bg-surface hover:bg-surface-hover p-8 border border-white/5 transition-colors duration-300 group"
+              className="bg-surface hover:bg-surface-hover p-5 border border-white/5 transition-colors duration-300 group flex flex-col justify-between"
             >
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="text-2xl font-serif text-white group-hover:text-secondary transition-colors">{service.name}</h3>
-                <span className="text-xl font-sans text-white">{service.price}</span>
+              <div>
+                <div className="flex justify-between items-start mb-2 gap-2">
+                  <h3 className="text-lg font-serif text-white group-hover:text-secondary transition-colors leading-tight">{service.name}</h3>
+                  <span className="text-sm font-sans text-secondary whitespace-nowrap">{service.price}</span>
+                </div>
+                {service.description && (
+                  <p className="text-text-secondary mb-4 text-xs leading-relaxed line-clamp-3">
+                    {service.description}
+                  </p>
+                )}
               </div>
-              <p className="text-text-secondary mb-6 leading-relaxed">
-                {service.description}
-              </p>
-              <div className="flex items-center text-sm text-text-secondary/70 tracking-widest uppercase">
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex items-center text-xs text-text-secondary/70 tracking-widest uppercase mt-auto pt-2 border-t border-white/5">
+                <svg className="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 {service.duration}
