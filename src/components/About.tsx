@@ -52,12 +52,12 @@ export default function About() {
           </div>
           
           <div className="relative h-[600px] bg-surface rounded-sm overflow-hidden border border-white/10 group">
-            {/* Imagem Placeholder de Barbearia Premium */}
-            <div className="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+            {/* Imagem Local da Barbearia */}
+            <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
             <img 
-              src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop" 
+              src="/foto2.jpeg" 
               alt="Ambiente da Cortazzo Barbearia" 
-              className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-700"
+              className="w-full h-full object-cover opacity-90 transition-all duration-700"
             />
           </div>
         </div>
