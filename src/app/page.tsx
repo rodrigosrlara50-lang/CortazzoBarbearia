@@ -13,7 +13,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-primary/80 z-10"></div>
           <img 
-            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1988&auto=format&fit=crop" 
+            src="/bg-hero.jpeg" 
             alt="Cortazzo Barbearia" 
             className="w-full h-full object-cover grayscale opacity-50"
           />
