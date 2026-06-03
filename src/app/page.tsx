@@ -11,11 +11,11 @@ export default function Home() {
       {/* Seção Hero Básica */}
       <section className="relative h-screen flex items-center justify-center pt-24 overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-primary/80 z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/50 via-primary/30 to-primary z-10"></div>
           <img 
             src="/bg-hero.jpeg" 
             alt="Cortazzo Barbearia" 
-            className="w-full h-full object-cover grayscale opacity-50"
+            className="w-full h-full object-cover opacity-70"
           />
         </div>
         
